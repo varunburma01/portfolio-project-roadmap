@@ -1,0 +1,34 @@
+# Portfolio validation ledger — January 1, 2027
+
+This audit retrieved 138 original text files across 11 public repositories, implemented and locally tested changes, and published one review commit per repository. Two binary multimedia assets were not inspected locally; the hosted CI verified their references. All nine executable repositories passed CI on the listed commits. Eight container build steps passed. Counts below count each software test once per repository, not repeat executions in containers, and are not code coverage or an assessment of independent authorship.
+
+| Repository | Audit commit | CI result | Tests passed | Scope and evidence |
+| --- | --- | --- | ---: | --- |
+| [security-ai-triage-system](https://github.com/varunburma01/security-ai-triage-system) | [0204cb9](https://github.com/varunburma01/security-ai-triage-system/commit/0204cb93e92adba791d3b711c5e8fbed2d4f3b4d) | [Passed](https://github.com/varunburma01/security-ai-triage-system/actions/runs/53201780475) | 35 | Strict FAISS/LangChain; 96.875% accuracy, 0.9683 macro F1, 100% raw recall@3 on 160 synthetic logs; server smoke and Docker build passed. |
+| [deep-learning-telemetry-classification](https://github.com/varunburma01/deep-learning-telemetry-classification) | [48fa077](https://github.com/varunburma01/deep-learning-telemetry-classification/commit/48fa077a9a241613ff20cdb6976e06e3bc212a45) | [Passed](https://github.com/varunburma01/deep-learning-telemetry-classification/actions/runs/53201856271) | 10 | 5 CNN tests + 5 sensor-archive fixture tests; training reproduced 95.33% clean and 79.0% corrupted accuracy; Docker build and demonstration passed. |
+| [sleep-quality-prediction](https://github.com/varunburma01/sleep-quality-prediction) | [e542079](https://github.com/varunburma01/sleep-quality-prediction/commit/e542079e5a473971b42d76108bc1a39792672c27) | [Passed](https://github.com/varunburma01/sleep-quality-prediction/actions/runs/53201835122) | 7 | Generated-fixture validation and Docker build; no fresh external CSV or dashboard run. |
+| [ai-sleep-wellness-assistant](https://github.com/varunburma01/ai-sleep-wellness-assistant) | [b662098](https://github.com/varunburma01/ai-sleep-wellness-assistant/commit/b6620987252cfed3638b21d5ab23a3171bc5caae) | [Passed](https://github.com/varunburma01/ai-sleep-wellness-assistant/actions/runs/53201809164) | 55 | 54 offline mocked tests + 1 Streamlit test; Docker build passed; live API quality not evaluated. |
+| [job-search-recommendation-engine](https://github.com/varunburma01/job-search-recommendation-engine) | [66fcb7d](https://github.com/varunburma01/job-search-recommendation-engine/commit/66fcb7d338abebc488b1adc0d8ed9bc30799e4bf) | [Passed](https://github.com/varunburma01/job-search-recommendation-engine/actions/runs/53201835701) | 23 | 23 tests, NDCG@5 0.95954 vs 0.66460; authored profiles only; Docker build and demo passed. |
+| [healthcare-ai-workflows](https://github.com/varunburma01/healthcare-ai-workflows) | [d8b00a9](https://github.com/varunburma01/healthcare-ai-workflows/commit/d8b00a9979049b4d1e5c1ee3335155681d11b697) | [Passed](https://github.com/varunburma01/healthcare-ai-workflows/actions/runs/53201812604) | 19 | 19 tests, conflict and confirmation rules; fictional data; Docker build and demo passed. |
+| [algorithm-runtime-analysis](https://github.com/varunburma01/algorithm-runtime-analysis) | [65064e8](https://github.com/varunburma01/algorithm-runtime-analysis/commit/65064e86049f7b0bf3c458ee977713f7a97b01d8) | [Passed](https://github.com/varunburma01/algorithm-runtime-analysis/actions/runs/53201813716) | 6 | 6 tests; repeated benchmark script; 25x work for 5x n; Docker build and demo passed. |
+| [multimedia-portfolio-website](https://github.com/varunburma01/multimedia-portfolio-website) | [fbb780d](https://github.com/varunburma01/multimedia-portfolio-website/commit/fbb780d4cd11d77d6908a25c6707443cd9e9128f) | [Passed](https://github.com/varunburma01/multimedia-portfolio-website/actions/runs/53201800986) | 16 | 16 JavaScript tests; 6 pages and 66 local link/media references validated. |
+| [hospital-database-management](https://github.com/varunburma01/hospital-database-management) | [1f55851](https://github.com/varunburma01/hospital-database-management/commit/1f558517232370c684cbef2ca5069b9d55045de2) | [Passed](https://github.com/varunburma01/hospital-database-management/actions/runs/53201731259) | 15 | 15 tests; active booking constraints; 7 fictional tables; Docker build and demo passed. |
+
+**Total: 186 passing checks across nine projects.** The profile and roadmap are documentation repositories, not executable software. Previous CI suite total: 151; 35 additional automated checks were added.
+
+## Real-data evidence and limits
+
+The separate UCI Occupancy Detection benchmark uses 20,560 real sensor observations, with official test accuracies of 97.71% and 98.51% ([verified earlier run](https://github.com/varunburma01/deep-learning-telemetry-classification/actions/runs/53168098657)). The source dataset was not redownloaded during this audit. New sensor archive tests use invented fixtures. The sleep dataset metrics are historical, with uncertain redistribution rights. The security and ranking experiments are authored synthetic benchmarks; they need independent realistic datasets and evaluation judgments before making real-world performance claims.
+
+## Security and reproducibility
+
+A limited pattern scan across 154 current text files found no common OpenAI-like key, GitHub token, AWS access key or private-key block patterns. This is not comprehensive secret scanning; history, binary assets, dependency vulnerabilities and other secret formats were not fully audited. Four earlier implementations are in clearly labeled legacy folders; historical measurements remain preserved. Generated results, local models, data and environments are excluded through gitignore in the Python/C projects.
+
+The repeated C benchmark contains actual local measurements (seven observations per size, median/min/max, GCC 14.2.0). The local environment used Python 3.12.16, Node 24.24.0; FAISS, LangChain, PyTorch and Streamlit dependency-specific checks were verified through CI rather than the local environment.
+
+## Open release gates
+
+- Public hosting is not verified. Container builds and local demos are not cloud deployments. A static Pages deployment awaits explicit owner approval.
+- Security triage needs independent real alert data; job ranking needs independently judged results; sleep prediction needs a licensed dataset and fresh dashboard smoke test.
+- Live-provider quality and medical safety evaluation are uncompleted. No real customer or production data is present in the demonstrations.
+- Personal reproduction, understanding and independently verified contribution detail are necessary for interview readiness. No production claims are supported.
