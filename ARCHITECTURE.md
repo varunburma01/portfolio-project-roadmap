@@ -1,6 +1,6 @@
 # Portfolio architecture — private review
 
-The diagrams below reflect AI-assisted educational implementations, not deployed production systems. Individual repositories own setup, tests, evidence and limitations.
+The diagrams below reflect educational prototypes, not deployed production systems. See the [contribution record](CONTRIBUTIONS.md) for development context. Individual repositories own setup, tests, evidence and limitations.
 
 ## Security triage
 ```mermaid
